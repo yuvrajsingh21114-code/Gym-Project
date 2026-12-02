@@ -5,7 +5,9 @@ const app = express.Router();
 app.get('/articles',async (req,res)=>{
     try{
         const data= await pool.query("select * from articles");
-        res.send(data.rows);
+        setTimeout(() => {
+            res.send(data.rows);
+        }, 2000);
     }catch(err){
         console.log(err);
     }
