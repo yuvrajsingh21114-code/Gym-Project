@@ -14,3 +14,6 @@ app.listen(3000,()=>{
 
 const articleroutes=require('./Routes/articleroute');
 app.use('/api/',articleroutes);
+
+const userroutes=require('./Routes/userroutes');
+app.use('/api/',userroutes);
