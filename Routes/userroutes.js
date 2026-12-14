@@ -9,8 +9,7 @@ app.post('/signup',async (req,res)=>{
         const result=await pool.query("select * from users where username=$1", [username])
 
         if (result.rows.length === 0) {
-            const userId = Math.floor(Math.random() * 1000000);
-            await pool.query("insert into users(user_id,username,password) values($1,$2,$3)", [userId, username, password]);
+            await pool.query("insert into users(username,password) values($1,$2)", [username, password]);
             console.log("User created successfully");
         }
         else if (result.rows.length > 0) {
@@ -29,6 +28,23 @@ app.post('/signup',async (req,res)=>{
             message: 'Internal server error'
         });
 
+    }
+});
+
+app.post('/login',async (req,res)=>{
+    try{
+        console.log("login route called");
+        const {username,password}=req.body;
+        const result=await pool.query("select * from users where username=$1 and password=$2", [username, password]);
+
+        if (result.rows.length > 0) {
+            res.status(200).json({ message: 'Login successful' });
+        } else {
+            res.status(401).json({ message: 'Invalid credentials' });
+        }
+    } catch (error) {
+        console.error("Login error:", error);
+        res.status(500).json({ message: 'Internal server error' });
     }
 });
 
